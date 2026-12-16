@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANDEVA — Paneles Térmicos y Acústicos de Fibra de Alpaca | Perú</title>
+  <meta name="description" content="ANDEVA Thermal & Acoustic Panel: paneles semirrígidos arquitectónicos de fieltro de fibra de alpaca peruana para aislamiento térmico y absorción acústica interior." />
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            andeva: {
+              offwhite: '#FAF6EC',
+              cream: '#F3E5C2',
+              ecru: '#E6DEC8',
+              grey: '#B8B0A4',
+              soil: '#462E24',
+              java: '#1D120E',
+              sceptre: '#490B0C',
+              cerulean: '#A4BCD4',
+            }
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Poppins"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Regla arquitectónica estricta: CERO bordes redondeados en toda la interfaz */
+    *, *::before, *::after {
+      border-radius: 0px !important;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #FAF6EC;
+      color: #1D120E;
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Textura sutil de papel arquitectónico / fieltro en fondos seleccionados */
+    .architectural-grid-bg {
+      background-image: 
+        linear-gradient(to right, rgba(29, 18, 14, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(29, 18, 14, 0.05) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Micro-transición fotográfica sobria */
+    .editorial-zoom {
+      transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .group:hover .editorial-zoom {
+      transform: scale(1.03);
+    }
+
+    /* Estilo de acordeones técnicos */
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .accordion-item.active .accordion-content {
+      max-height: 500px;
+    }
+    .accordion-item.active .accordion-icon {
+      transform: rotate(45deg);
+    }
+    .accordion-icon {
+      transition: transform 0.3s ease;
+    }
+
+    /* Inputs minimalistas B2B */
+    .b2b-input {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid #F3E5C2;
+      color: #FAF6EC;
+      padding: 0.75rem 0;
+      width: 100%;
+      font-size: 0.875rem;
+      outline: none;
+      transition: border-color 0.25s ease;
+    }
+    .b2b-input::placeholder {
+      color: rgba(243, 229, 194, 0.5);
+    }
+    .b2b-input:focus {
+      border-bottom-color: #A4BCD4;
+    }
+    .b2b-select option {
+      background-color: #462E24;
+      color: #FAF6EC;
+    }
+
+    /* Custom scrollbar rectangular */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF6EC;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #462E24;
+    }
+
+    /* Estilos de impresión limpios para la Precotización Comercial */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #quotation-document, #quotation-document * {
+        visibility: visible;
+      }
+      #quotation-document {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        border: 1px solid #1D120E !important;
+        background: #FFFFFF !important;
+        color: #1D120E !important;
+        padding: 20px !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-andeva-sceptre selection:text-andeva-offwhite">
+
+  <!-- =====================================================================
+       1. HEADER EDITORIAL FIJO (1px border bottom, 0px radius)
+  ====================================================================== -->
+  <header class="sticky top-0 z-40 bg-andeva-offwhite/95 backdrop-blur-sm border-b border-andeva-java">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Navegación Izquierda -->
+      <nav class="hidden lg:flex items-center space-x-7 text-[11px] font-medium tracking-[0.2em] uppercase">
+        <a href="#materialidad" class="hover:text-andeva-sceptre transition-colors">Producto</a>
+        <a href="#catalogo" class="hover:text-andeva-sceptre transition-colors">Catálogo</a>
+        <a href="#ficha-tecnica" class="hover:text-andeva-sceptre transition-colors">Ficha Técnica</a>
+        <a href="#precotizacion" class="hover:text-andeva-sceptre transition-colors text-andeva-sceptre font-semibold">Precotización</a>
+      </nav>
+
+      <!-- Botón Menú Móvil -->
+      <button id="mobile-menu-btn" aria-label="Abrir menú" class="lg:hidden p-2 border border-andeva-java text-andeva-java hover:bg-andeva-java hover:text-andeva-offwhite transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="square" d="M3 7h18M3 12h18M3 17h18" />
+        </svg>
+      </button>
+
+      <!-- Centro: Logotipo Oficial ANDEVA (Montaña Andina + Onda Acústica) -->
+      <a href="#" class="flex items-center gap-3 group" aria-label="ANDEVA Inicio">
+        <svg class="w-11 h-7 text-andeva-java" viewBox="0 0 120 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Silueta lineal de montaña andina transformándose en onda acústica -->
+          <path d="M4 50 C14 50, 20 42, 28 24 L37 9 C39 6, 42 6, 44 9 L56 34 C59 41, 62 48, 65 48 C68 48, 70 20, 73 20 C76 20, 78 54, 81 54 C84 54, 86 16, 89 16 C92 16, 94 49, 97 49 C100 49, 102 31, 105 31 C108 31, 110 43, 116 43" 
+                stroke="currentColor" stroke-width="3.6" stroke-linecap="square" stroke-linejoin="miter"/>
+          <!-- Línea de nieve / cumbre interior -->
+          <path d="M29 24 L34 20 L38 24 L42 19 L47 24" 
+                stroke="currentColor" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"/>
+        </svg>
+        <span class="font-display font-bold text-xl sm:text-2xl tracking-[0.18em] text-andeva-java">ANDEVA</span>
+      </a>
+
+      <!-- Derecha: Contacto Directo + CTA Rectangular -->
+      <div class="flex items-center gap-3">
+        <a href="https://wa.me/51971808959?text=Hola%20ANDEVA%2C%20quisiera%20informaci%C3%B3n%20sobre%20los%20paneles%20de%20fibra%20de%20alpaca." target="_blank" rel="noopener" class="hidden xl:inline-flex items-center gap-2 text-[10px] font-medium tracking-[0.16em] uppercase text-andeva-java border border-andeva-java px-3.5 py-3 hover:bg-andeva-java hover:text-andeva-offwhite transition-colors" title="Contactar por WhatsApp o Teléfono">
+          <span>+51 971 808 959</span>
+        </a>
+        <a href="#precotizacion" class="bg-andeva-sceptre text-andeva-offwhite text-[11px] font-medium tracking-[0.18em] uppercase px-5 py-3 border border-andeva-sceptre hover:bg-andeva-java hover:border-andeva-java transition-colors">
+          Ver Precotización
+        </a>
+      </div>
+    </div>
+
+    <!-- Menú Móvil Desplegable -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-andeva-offwhite border-t border-andeva-java px-6 py-6 space-y-4">
+      <a href="#materialidad" class="block text-xs font-medium tracking-[0.2em] uppercase py-2 border-b border-andeva-java/20">Producto y Materialidad</a>
+      <a href="#catalogo" class="block text-xs font-medium tracking-[0.2em] uppercase py-2 border-b border-andeva-java/20">Catálogo de Modelos (01–06)</a>
+      <a href="#ficha-tecnica" class="block text-xs font-medium tracking-[0.2em] uppercase py-2 border-b border-andeva-java/20">Ficha Técnica y Planos CAD</a>
+      <a href="#precotizacion" class="block text-xs font-medium tracking-[0.2em] uppercase py-2 border-b border-andeva-java/20 text-andeva-sceptre font-semibold">Precotización Comercial</a>
+      <a href="https://wa.me/51971808959" target="_blank" rel="noopener" class="block text-xs font-medium tracking-[0.2em] uppercase py-2 border-b border-andeva-java/20">WhatsApp Directo: +51 971 808 959</a>
+      <a href="#contacto" class="block text-xs font-medium tracking-[0.2em] uppercase py-2">Contacto B2B</a>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. HERO SECTION EDITORIAL (FOTOGRAFÍA REALISTA + RIGOR ARQUITECTÓNICO)
+  ====================================================================== -->
+  <section class="border-b border-andeva-java bg-andeva-offwhite">
+    <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12">
+      
+      <!-- Columna Izquierda: Manifiesto Editorial -->
+      <div class="lg:col-span-5 p-6 sm:p-10 lg:p-14 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-andeva-java architectural-grid-bg">
+        <div>
+          <div class="inline-flex items-center gap-2 border border-andeva-java bg-andeva-cream px-3 py-1.5 mb-8">
+            <span class="w-2 h-2 bg-andeva-sceptre inline-block"></span>
+            <span class="text-[10px] font-medium tracking-[0.22em] uppercase text-andeva-java">PERUVIAN ALPACA ARCHITECTURAL FELT</span>
+          </div>
+
+          <h1 class="font-display font-bold text-3xl sm:text-4xl xl:text-[42px] leading-[1.12] tracking-[-0.02em] uppercase text-andeva-java mb-6">
+            Paneles Térmicos y Acústicos de Fibra de Alpaca
+          </h1>
+
+          <p class="text-sm sm:text-base font-light leading-relaxed text-andeva-soil mb-8">
+            Superficies semirrígidas de fieltro prensado peruano (<strong class="font-medium text-andeva-java">90% fibra de alpaca</strong>) diseñadas para acondicionamiento acústico y aislamiento térmico en arquitectura interior, hoteles de montaña y rehabilitación energética en Europa.
+          </p>
+        </div>
+
+        <div class="space-y-6">
+          <div class="grid grid-cols-3 border border-andeva-java bg-andeva-offwhite divide-x divide-andeva-java">
+            <div class="p-3.5">
+              <span class="block text-[9px] tracking-[0.18em] uppercase text-andeva-soil mb-1">FORMATO</span>
+              <span class="font-display font-semibold text-xs sm:text-sm">1.20 × 0.60 m</span>
+            </div>
+            <div class="p-3.5">
+              <span class="block text-[9px] tracking-[0.18em] uppercase text-andeva-soil mb-1">ESPESOR</span>
+              <span class="font-display font-semibold text-xs sm:text-sm">50 mm (0.05 m)</span>
+            </div>
+            <div class="p-3.5">
+              <span class="block text-[9px] tracking-[0.18em] uppercase text-andeva-soil mb-1">ORIGEN</span>
+              <span class="font-display font-semibold text-xs sm:text-sm">Perú (80%+ Pob.)</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a href="#catalogo" class="flex-1 text-center bg-andeva-java text-andeva-offwhite text-[11px] font-medium tracking-[0.2em] uppercase py-4 px-6 border border-andeva-java hover:bg-andeva-sceptre hover:border-andeva-sceptre transition-colors">
+              Explorar 6 Modelos
+            </a>
+            <a href="#precotizacion" class="flex-1 text-center bg-transparent text-andeva-java text-[11px] font-medium tracking-[0.2em] uppercase py-4 px-6 border border-andeva-java hover:bg-andeva-cream transition-colors">
+              Ver Precotización
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Columna Derecha: Fotografía Arquitectónica Lobby Hotel Alpino -->
+      <div class="lg:col-span-7 relative overflow-hidden group bg-andeva-ecru/40 min-h-[380px] sm:min-h-[520px] flex flex-col justify-between">
+        <div class="w-full h-full overflow-hidden">
+          <img 
+            src="Lobby de Hotel Alpino (Austria).jpg" 
+            data-base="Lobby de Hotel Alpino (Austria)"
+            alt="Lobby de Hotel Alpino (Austria) revestido con paneles térmicos y acústicos ANDEVA de fibra de alpaca" 
+            class="w-full h-full object-cover object-center editorial-zoom"
+            onerror="handleImageFallback(this)"
+          />
+        </div>
+        <div class="bg-andeva-offwhite border-t border-andeva-java px-6 py-3.5 flex flex-wrap items-center justify-between gap-2 text-[10px] tracking-[0.16em] uppercase text-andeva-soil">
+          <span>APLICACIÓN INTERIOR · LOBBY HOTEL DE MONTAÑA (AUSTRIA)</span>
+          <span class="text-andeva-java font-medium">MODELOS: 01 LINEAR V-GROOVE + 02 MODULAR GRID</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. LA ARQUITECTURA DE LA FIBRA (3 COLUMNAS INSPIRADO EN "FORME")
+  ====================================================================== -->
+  <section id="materialidad" class="border-b border-andeva-java bg-andeva-offwhite">
+    <div class="max-w-[1440px] mx-auto">
+      
+      <!-- Encabezado de Sección -->
+      <div class="px-6 sm:px-12 py-10 border-b border-andeva-java flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div>
+          <span class="block text-[10px] font-medium tracking-[0.24em] uppercase text-andeva-sceptre mb-2">01 / MATERIALIDAD Y COMPOSICIÓN</span>
+          <h2 class="font-display font-semibold text-2xl sm:text-3xl tracking-[-0.01em] uppercase text-andeva-java">
+            La Arquitectura de la Fibra Natural
+          </h2>
+        </div>
+        <p class="max-w-xl text-xs sm:text-sm font-light leading-relaxed text-andeva-soil">
+          El Perú alberga entre el <strong class="font-medium text-andeva-java">80% y el 87% de la población mundial de alpacas</strong>. ANDEVA transforma esta fibra altoandina en paneles semirrígidos mediante punzonado mecánico (<em>needle punching</em>), ofreciendo una alternativa renovable frente a aislantes petroquímicos y lanas minerales.
+        </p>
+      </div>
+
+      <!-- Cuadrícula Asimétrica de 3 Columnas Rectas -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-andeva-java items-stretch">
+        
+        <!-- Tarjeta 1: Macro Fieltro Punzonado -->
+        <div class="lg:col-span-4 p-6 sm:p-10 flex flex-col justify-between group">
+          <div class="mb-6">
+            <div class="aspect-[4/3] border border-andeva-java overflow-hidden bg-andeva-cream/30 mb-5">
+              <img 
+                src="01  Linear V-Groove — Natural Ecru.jpg" 
+                data-base="01  Linear V-Groove — Natural Ecru"
+                alt="Detalle macro del fieltro prensado de fibra de alpaca con corte biselado en V" 
+                class="w-full h-full object-cover object-center editorial-zoom"
+                onerror="handleImageFallback(this)"
+              />
+            </div>
+            <span class="block text-[10px] tracking-[0.2em] uppercase text-andeva-sceptre mb-1">PROCESO MECÁNICO</span>
+            <h3 class="font-display font-semibold text-lg uppercase mb-2">Punzonado Sin Resinas Tóxicas</h3>
+            <p class="text-xs sm:text-sm font-light leading-relaxed text-andeva-soil">
+              Consolidado mediante <em>needle punching</em> (inserción mecánica de agujas con púas que entrelazan físicamente las fibras), cohesionado con un 10% de fibra bicomponente de unión para otorgar estabilidad dimensional semirrígida.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-andeva-java/20 flex justify-between text-[11px] font-medium">
+            <span>COMPOSICIÓN PROPUESTA</span>
+            <span>90% ALPACA / 10% BICOMP.</span>
+          </div>
+        </div>
+
+        <!-- Tarjeta 2 (Central Protagonista): Estudio Arquitectónico y Sala de Reuniones -->
+        <div class="lg:col-span-5 p-6 sm:p-10 flex flex-col justify-between bg-andeva-cream/25 group">
+          <div class="mb-6">
+            <div class="aspect-[16/10] border border-andeva-java overflow-hidden bg-andeva-offwhite mb-5">
+              <img 
+                src="Estudio Arquitectónico y Sala de Reuniones (Europa).jpg" 
+                data-base="Estudio Arquitectónico y Sala de Reuniones (Europa)"
+                alt="Estudio Arquitectónico y Sala de Reuniones en Europa con paneles acústicos ANDEVA en pared y techo" 
+                class="w-full h-full object-cover object-center editorial-zoom"
+                onerror="handleImageFallback(this)"
+              />
+            </div>
+            <span class="block text-[10px] tracking-[0.2em] uppercase text-andeva-sceptre mb-1">DOBLE FUNCIÓN</span>
+            <h3 class="font-display font-semibold text-lg uppercase mb-2">Aislamiento Térmico y Absorción Acústica</h3>
+            <p class="text-xs sm:text-sm font-light leading-relaxed text-andeva-soil">
+              Su estructura fibrosa y porosa reduce la reverberación del sonido dentro de espacios interiores y disminuye la transferencia térmica en paredes y techos, aportando confort higrotérmico en proyectos de rehabilitación energética.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-andeva-java/20 flex justify-between text-[11px] font-medium">
+            <span>APLICACIÓN</span>
+            <span>PAREDES Y TECHOS INTERIORES</span>
+          </div>
+        </div>
+
+        <!-- Tarjeta 3: Rigor Técnico y Trazabilidad -->
+        <div class="lg:col-span-3 p-6 sm:p-10 flex flex-col justify-between">
+          <div class="space-y-6">
+            <div class="p-5 bg-andeva-java text-andeva-offwhite border border-andeva-java">
+              <span class="block text-[9px] tracking-[0.22em] uppercase text-andeva-cerulean mb-2">ALCANCE TÉCNICO</span>
+              <p class="text-xs font-light leading-relaxed text-andeva-cream">
+                Panel fibroso semirrígido de uso exclusivo interior. <strong class="font-medium text-andeva-offwhite">No es un elemento estructural ni impermeable</strong>. Los coeficientes acústicos, conductividad térmica y reacción al fuego se encuentran sujetos a validación en laboratorio conforme al Reglamento (UE) 2024/3110.
+              </p>
+            </div>
+
+            <div>
+              <span class="block text-[10px] tracking-[0.2em] uppercase text-andeva-sceptre mb-1">CADENA DE VALOR ANDINA</span>
+              <h3 class="font-display font-semibold text-base uppercase mb-2">Trazabilidad Altoandina</h3>
+              <p class="text-xs font-light leading-relaxed text-andeva-soil">
+                Abastecimiento procedente de Puno, Huancavelica, Arequipa, Cusco, Apurímac y Ayacucho, con constancia de lavado industrial conforme a estándares sanitarios europeos.
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-4 mt-6 border-t border-andeva-java/20 flex justify-between text-[11px] font-medium">
+            <span>PARTIDA HS PRELIMINAR</span>
+            <span>5602.10.00.00</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. CATÁLOGO DE MODELOS ARQUITECTÓNICOS (01 AL 06 — ANCHO COMPLETO)
+  ====================================================================== -->
+  <section id="catalogo" class="w-full border-b border-andeva-java bg-andeva-offwhite">
+    <div class="max-w-[1440px] mx-auto">
+      
+      <!-- Header Catálogo + Filtros Rectangulares -->
+      <div class="px-6 sm:px-12 py-10 border-b border-andeva-java flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div>
+          <span class="block text-[10px] font-medium tracking-[0.24em] uppercase text-andeva-sceptre mb-2">02 / COLECCIÓN 2026 — V-GROOVE ARCHITECTURAL FELT</span>
+          <h2 class="font-display font-semibold text-2xl sm:text-3xl tracking-[-0.01em] uppercase text-andeva-java">
+            Catálogo de Relieves y Acabados (01 – 06)
+          </h2>
+        </div>
+
+        <!-- Filtros por Tonalidad / Acabado -->
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar modelos por paleta">
+          <button type="button" data-filter="all" class="filter-btn active text-[10px] font-medium tracking-[0.18em] uppercase px-4 py-2.5 border border-andeva-java bg-andeva-java text-andeva-offwhite transition-colors">
+            Todos (06)
+          </button>
+          <button type="button" data-filter="natural" class="filter-btn text-[10px] font-medium tracking-[0.18em] uppercase px-4 py-2.5 border border-andeva-java bg-andeva-offwhite text-andeva-java hover:bg-andeva-cream transition-colors">
+            Tonos Naturales
+          </button>
+          <button type="button" data-filter="tierra" class="filter-btn text-[10px] font-medium tracking-[0.18em] uppercase px-4 py-2.5 border border-andeva-java bg-andeva-offwhite text-andeva-java hover:bg-andeva-cream transition-colors">
+            Tierras Andinas
+          </button>
+          <button type="button" data-filter="acento" class="filter-btn text-[10px] font-medium tracking-[0.18em] uppercase px-4 py-2.5 border border-andeva-java bg-andeva-offwhite text-andeva-java hover:bg-andeva-cream transition-colors">
+            Acentos Editorial
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid de los 6 Modelos (3 columnas en desktop, 2 en tablet, 1 en móvil) -->
+      <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+        <!-- Renderizado dinámicamente con las 6 fotografías de estudio -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. FICHA TÉCNICA Y PLANOS CAD (INSPIRADO EN TS INTERIOR DESIGN STUDIO)
+  ====================================================================== -->
+  <section id="ficha-tecnica" class="border-b border-andeva-java bg-andeva-offwhite">
+    <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12">
+      
+      <!-- Columna Izquierda: Planos Técnicos CAD en Línea Fina -->
+      <div class="lg:col-span-6 p-6 sm:p-12 border-b lg:border-b-0 lg:border-r border-andeva-java flex flex-col justify-between architectural-grid-bg">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+            <div>
+              <span class="block text-[10px] font-medium tracking-[0.24em] uppercase text-andeva-sceptre mb-1">03 / PLANIMETRÍA Y DIMENSIONES</span>
+              <h2 class="font-display font-semibold text-xl sm:text-2xl uppercase text-andeva-java">
+                Planos Técnicos CAD
+              </h2>
+            </div>
+
+            <!-- Selector de Vista Técnica -->
+            <div class="inline-flex border border-andeva-java bg-andeva-offwhite">
+              <button type="button" onclick="switchCadView('panel')" id="cad-btn-panel" class="cad-tab text-[10px] tracking-[0.16em] uppercase px-3.5 py-2 bg-andeva-java text-andeva-offwhite">
+                Panel Unitario
+              </button>
+              <button type="button" onclick="switchCadView('groove')" id="cad-btn-groove" class="cad-tab text-[10px] tracking-[0.16em] uppercase px-3.5 py-2 text-andeva-java border-l border-andeva-java">
+                Detalle Ranura V
+              </button>
+              <button type="button" onclick="switchCadView('box')" id="cad-btn-box" class="cad-tab text-[10px] tracking-[0.16em] uppercase px-3.5 py-2 text-andeva-java border-l border-andeva-java">
+                Caja Máster
+              </button>
+            </div>
+          </div>
+
+          <!-- Lienzo CAD SVG -->
+          <div class="bg-andeva-offwhite border border-andeva-java p-6 sm:p-8">
+            
+            <!-- VISTA 1: Elevación Frontal y Perfil del Panel -->
+            <div id="cad-view-panel" class="cad-view">
+              <svg viewBox="0 0 640 340" class="w-full h-auto text-andeva-java" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <text x="50" y="28" font-family="Poppins, sans-serif" font-size="10" letter-spacing="2" fill="#462E24">VISTA FRONTAL — 1200 × 600 MM</text>
+                <text x="480" y="28" font-family="Poppins, sans-serif" font-size="10" letter-spacing="2" fill="#462E24">PERFIL — 50 MM</text>
+
+                <line x1="50" y1="48" x2="410" y2="48" stroke="#1D120E" stroke-width="0.9" />
+                <line x1="50" y1="42" x2="50" y2="54" stroke="#1D120E" stroke-width="0.9" />
+                <line x1="410" y1="42" x2="410" y2="54" stroke="#1D120E" stroke-width="0.9" />
+                <rect x="195" y="39" width="70" height="16" fill="#FAF6EC" />
+                <text x="230" y="51" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" font-weight="500" fill="#1D120E">1200 mm</text>
+
+                <line x1="30" y1="68" x2="30" y2="248" stroke="#1D120E" stroke-width="0.9" />
+                <line x1="24" y1="68" x2="36" y2="68" stroke="#1D120E" stroke-width="0.9" />
+                <line x1="24" y1="248" x2="36" y2="248" stroke="#1D120E" stroke-width="0.9" />
+                <text x="20" y="158" text-anchor="middle" transform="rotate(-90 20 158)" font-family="Poppins, sans-serif" font-size="10" font-weight="500" fill="#1D120E">600 mm</text>
+
+                <rect x="50" y="68" width="360" height="180" stroke="#1D120E" stroke-width="1.5" fill="#F3E5C2" fill-opacity="0.35" />
+                <g stroke="#462E24" stroke-width="0.85">
+                  <line x1="80" y1="68" x2="80" y2="248" />
+                  <line x1="110" y1="68" x2="110" y2="248" />
+                  <line x1="140" y1="68" x2="140" y2="248" />
+                  <line x1="170" y1="68" x2="170" y2="248" />
+                  <line x1="200" y1="68" x2="200" y2="248" />
+                  <line x1="230" y1="68" x2="230" y2="248" />
+                  <line x1="260" y1="68" x2="260" y2="248" />
+                  <line x1="290" y1="68" x2="290" y2="248" />
+                  <line x1="320" y1="68" x2="320" y2="248" />
+                  <line x1="350" y1="68" x2="350" y2="248" />
+                  <line x1="380" y1="68" x2="380" y2="248" />
+                </g>
+
+                <line x1="495" y1="48" x2="525" y2="48" stroke="#1D120E" stroke-width="0.9" />
+                <line x1="495" y1="42" x2="495" y2="54" stroke="#1D120E" stroke-width="0.9" />
+                <line x1="525" y1="42" x2="525" y2="54" stroke="#1D120E" stroke-width="0.9" />
+                <text x="510" y="40" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" font-weight="500" fill="#1D120E">50 mm</text>
+
+                <rect x="495" y="68" width="30" height="180" stroke="#1D120E" stroke-width="1.5" fill="#E6DEC8" />
+                <line x1="495" y1="74" x2="525" y2="94" stroke="#462E24" stroke-width="0.6" />
+                <line x1="495" y1="94" x2="525" y2="114" stroke="#462E24" stroke-width="0.6" />
+                <line x1="495" y1="114" x2="525" y2="134" stroke="#462E24" stroke-width="0.6" />
+                <line x1="495" y1="134" x2="525" y2="154" stroke="#462E24" stroke-width="0.6" />
+                <line x1="495" y1="154" x2="525" y2="174" stroke="#462E24" stroke-width="0.6" />
+                <line x1="495" y1="174" x2="525" y2="194" stroke="#462E24" stroke-width="0.6" />
+                <line x1="495" y1="194" x2="525" y2="214" stroke="#462E24" stroke-width="0.6" />
+                <line x1="495" y1="214" x2="525" y2="234" stroke="#462E24" stroke-width="0.6" />
+
+                <line x1="50" y1="278" x2="585" y2="278" stroke="#1D120E" stroke-width="0.8" />
+                <text x="50" y="298" font-family="Poppins, sans-serif" font-size="10" fill="#462E24">ÁREA UNITARIA: 0.72 m²</text>
+                <text x="235" y="298" font-family="Poppins, sans-serif" font-size="10" fill="#462E24">VOLUMEN UNITARIO: 0.036 m³</text>
+                <text x="440" y="298" font-family="Poppins, sans-serif" font-size="10" fill="#462E24">PESO EST.: 1.08 kg</text>
+              </svg>
+            </div>
+
+            <!-- VISTA 2: Detalle de Corte y Ranura en V -->
+            <div id="cad-view-groove" class="cad-view hidden">
+              <svg viewBox="0 0 640 340" class="w-full h-auto text-andeva-java" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <text x="40" y="28" font-family="Poppins, sans-serif" font-size="10" letter-spacing="2" fill="#462E24">SECCIÓN TRANSVERSAL — DETALLE MECANIZADO RANURA EN V (V-GROOVE)</text>
+                
+                <path d="M40 90 L180 90 L195 120 L210 90 L370 90 L385 120 L400 90 L560 90 L560 220 L40 220 Z" 
+                      stroke="#1D120E" stroke-width="1.6" fill="#F3E5C2" fill-opacity="0.45" />
+                
+                <g stroke="#462E24" stroke-width="0.6" stroke-dasharray="3 3">
+                  <line x1="55" y1="145" x2="545" y2="145" />
+                  <line x1="55" y1="170" x2="545" y2="170" />
+                  <line x1="55" y1="195" x2="545" y2="195" />
+                </g>
+
+                <line x1="580" y1="90" x2="580" y2="220" stroke="#1D120E" stroke-width="0.9" />
+                <line x1="574" y1="90" x2="586" y2="90" stroke="#1D120E" stroke-width="0.9" />
+                <line x1="574" y1="220" x2="586" y2="220" stroke="#1D120E" stroke-width="0.9" />
+                <text x="595" y="158" font-family="Poppins, sans-serif" font-size="10" font-weight="500" fill="#1D120E">50 mm</text>
+
+                <line x1="195" y1="62" x2="195" y2="85" stroke="#490B0C" stroke-width="1" />
+                <text x="195" y="54" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" font-weight="600" fill="#490B0C">CORTE BISELADO 45° / RANURA ACÚSTICA</text>
+
+                <line x1="40" y1="265" x2="585" y2="265" stroke="#1D120E" stroke-width="0.8" />
+                <text x="40" y="286" font-family="Poppins, sans-serif" font-size="10" fill="#462E24">CONSOLIDACIÓN: PUNZONADO MECÁNICO DE ALTA DENSIDAD (30 KG/M³)</text>
+                <text x="40" y="304" font-family="Poppins, sans-serif" font-size="10" fill="#462E24">INSTALACIÓN: ADHESIVO DE MONTAJE INTERIOR O PERFILERÍA OCULTA</text>
+              </svg>
+            </div>
+
+            <!-- VISTA 3: Caja Máster de Exportación -->
+            <div id="cad-view-box" class="cad-view hidden">
+              <svg viewBox="0 0 640 340" class="w-full h-auto text-andeva-java" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <text x="40" y="28" font-family="Poppins, sans-serif" font-size="10" letter-spacing="2" fill="#462E24">UNIDAD DE EMBALAJE — CAJA MÁSTER DE CARTÓN CORRUGADO (20 PANELES)</text>
+
+                <polygon points="150,95 390,95 450,65 210,65" stroke="#1D120E" stroke-width="1.3" fill="#E6DEC8" />
+                <rect x="150" y="95" width="240" height="145" stroke="#1D120E" stroke-width="1.5" fill="#FAF6EC" />
+                <polygon points="390,95 450,65 450,210 390,240" stroke="#1D120E" stroke-width="1.5" fill="#F3E5C2" />
+
+                <g stroke="#462E24" stroke-width="0.6">
+                  <line x1="150" y1="103" x2="390" y2="103" />
+                  <line x1="150" y1="111" x2="390" y2="111" />
+                  <line x1="150" y1="119" x2="390" y2="119" />
+                  <line x1="150" y1="127" x2="390" y2="127" />
+                  <line x1="150" y1="135" x2="390" y2="135" />
+                </g>
+
+                <text x="270" y="185" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" letter-spacing="2" fill="#1D120E">ANDEVA / VIENA / 1–5</text>
+                <text x="270" y="202" text-anchor="middle" font-family="Poppins, sans-serif" font-size="9" fill="#462E24">20 PANELS · NET 21.6 KG · GROSS 24.6 KG</text>
+
+                <text x="270" y="260" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" font-weight="500" fill="#1D120E">Largo: 1.22 m</text>
+                <text x="462" y="145" font-family="Poppins, sans-serif" font-size="10" font-weight="500" fill="#1D120E">Alto: 1.02 m</text>
+                <text x="442" y="232" font-family="Poppins, sans-serif" font-size="10" font-weight="500" fill="#1D120E">Ancho: 0.62 m</text>
+
+                <line x1="40" y1="282" x2="585" y2="282" stroke="#1D120E" stroke-width="0.8" />
+                <text x="40" y="302" font-family="Poppins, sans-serif" font-size="10" fill="#462E24">VOLUMEN POR CAJA: 0.772 m³ | LOTE PILOTO (5 CAJAS / 100 PANELES): 3.86 m³ · 123.0 KG BRUTOS</text>
+              </svg>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-andeva-java/20 flex flex-wrap justify-between gap-2 text-[11px] text-andeva-soil">
+          <span>ESCALA GRÁFICA REFERENCIAL · COTAS EN MILÍMETROS / METROS</span>
+          <span class="font-medium text-andeva-java">TOLERANCIA DIMENSIONAL: ± 2 MM</span>
+        </div>
+      </div>
+
+      <!-- Columna Derecha: Especificaciones y Acordeones Técnicos -->
+      <div class="lg:col-span-6 p-6 sm:p-12 flex flex-col justify-between bg-andeva-offwhite">
+        <div>
+          <div class="flex items-start justify-between gap-4 pb-6 border-b border-andeva-java">
+            <div>
+              <span class="inline-block bg-andeva-cerulean text-andeva-java text-[10px] font-semibold tracking-[0.2em] uppercase px-2.5 py-1 mb-3">
+                FICHA DE PRODUCTO B2B
+              </span>
+              <h3 class="font-display font-bold text-2xl sm:text-3xl uppercase text-andeva-java">
+                ANDEVA Thermal &amp; Acoustic Panel
+              </h3>
+            </div>
+            <div class="text-right">
+              <span class="block text-[10px] tracking-[0.18em] uppercase text-andeva-soil">PRECIO REFERENCIAL</span>
+              <span class="font-display font-bold text-xl sm:text-2xl text-andeva-sceptre">USD 18.00</span>
+              <span class="block text-[10px] text-andeva-soil">/ panel FOB Callao</span>
+            </div>
+          </div>
+
+          <!-- Tabla de Parámetros Preliminares -->
+          <div class="divide-y divide-andeva-java/20 border-b border-andeva-java text-xs sm:text-sm">
+            <div class="py-3.5 flex justify-between gap-4">
+              <span class="text-andeva-soil font-light">Tipo de producto</span>
+              <span class="font-medium text-right">Panel semirrígido de fibra natural</span>
+            </div>
+            <div class="py-3.5 flex justify-between gap-4">
+              <span class="text-andeva-soil font-light">Composición propuesta</span>
+              <span class="font-medium text-right">90% fibra de alpaca / 10% fibra bicomponente</span>
+            </div>
+            <div class="py-3.5 flex justify-between gap-4">
+              <span class="text-andeva-soil font-light">Dimensiones unitarias</span>
+              <span class="font-medium text-right">1.20 × 0.60 × 0.05 m (0.036 m³)</span>
+            </div>
+            <div class="py-3.5 flex justify-between gap-4">
+              <span class="text-andeva-soil font-light">Densidad y peso supuesto</span>
+              <span class="font-medium text-right">30 kg/m³ · 1.08 kg / panel</span>
+            </div>
+            <div class="py-3.5 flex justify-between gap-4">
+              <span class="text-andeva-soil font-light">Proceso de fabricación</span>
+              <span class="font-medium text-right">Punzonado mecánico (Needle Punching)</span>
+            </div>
+            <div class="py-3.5 flex justify-between gap-4">
+              <span class="text-andeva-soil font-light">Subpartida arancelaria (Perú)</span>
+              <span class="font-medium text-right">5602.10.00.00 (Fieltro punzonado — preliminar)</span>
+            </div>
+          </div>
+
+          <!-- Acordeones Desplegables con Símbolo "+" -->
+          <div class="divide-y divide-andeva-java border-b border-andeva-java">
+            
+            <!-- Acordeón 1 -->
+            <div class="accordion-item active">
+              <button type="button" class="accordion-trigger w-full py-4 flex items-center justify-between text-left font-display font-semibold text-xs sm:text-sm tracking-[0.12em] uppercase text-andeva-java hover:text-andeva-sceptre transition-colors">
+                <span>01. Logística Lote Piloto y Exportación (100 Paneles)</span>
+                <span class="accordion-icon text-xl font-light leading-none">+</span>
+              </button>
+              <div class="accordion-content">
+                <div class="pb-5 text-xs sm:text-sm font-light leading-relaxed text-andeva-soil space-y-2">
+                  <p>• <strong class="font-medium text-andeva-java">Embalaje:</strong> 5 cajas máster de cartón corrugado (1.22 × 0.62 × 1.02 m) con 20 paneles por caja.</p>
+                  <p>• <strong class="font-medium text-andeva-java">Pesos y Volumen Total:</strong> Peso neto 108.0 kg | Peso bruto 123.0 kg | Volumen total 3.86 m³ (Carga consolidada LCL).</p>
+                  <p>• <strong class="font-medium text-andeva-java">Incoterm Recomendado:</strong> FOB Callao (Incoterms® 2020) para embarque marítimo hacia Hamburgo (Alemania) con tránsito terrestre hacia Viena (Austria), o FCA según acuerdo logístico.</p>
+                  <p>• <strong class="font-medium text-andeva-java">Preferencia Arancelaria UE:</strong> Elegible para Certificado de Circulación EUR.1 (original en papel vía VUCE) o Declaración en Factura para envíos menores a EUR 6,000.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Acordeón 2 -->
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger w-full py-4 flex items-center justify-between text-left font-display font-semibold text-xs sm:text-sm tracking-[0.12em] uppercase text-andeva-java hover:text-andeva-sceptre transition-colors">
+                <span>02. Marco Regulatorio Unión Europea y Validación Técnica</span>
+                <span class="accordion-icon text-xl font-light leading-none">+</span>
+              </button>
+              <div class="accordion-content">
+                <div class="pb-5 text-xs sm:text-sm font-light leading-relaxed text-andeva-soil space-y-2">
+                  <p>• <strong class="font-medium text-andeva-java">Reglamento (UE) 2024/3110:</strong> La comercialización como producto de construcción en la UE requiere declaración de prestaciones y marcado CE (vía norma armonizada o Evaluación Técnica Europea — ETA/EOTA).</p>
+                  <p>• <strong class="font-medium text-andeva-java">Ensayos de Laboratorio Previos:</strong> Conductividad térmica (λ), coeficiente de absorción acústica (αw), reacción al fuego (Euroclases), permeabilidad al vapor de agua y estabilidad dimensional.</p>
+                  <p>• <strong class="font-medium text-andeva-java">Condición Sanitaria (Reg. UE 142/2011):</strong> La fibra de alpaca lavada industrialmente está exenta de certificado sanitario veterinario, respaldada por constancia de lavado y trazabilidad del proveedor.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Acordeón 3 -->
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger w-full py-4 flex items-center justify-between text-left font-display font-semibold text-xs sm:text-sm tracking-[0.12em] uppercase text-andeva-java hover:text-andeva-sceptre transition-colors">
+                <span>03. Aplicaciones Recomendadas y Limitaciones</span>
+                <span class="accordion-icon text-xl font-light leading-none">+</span>
+              </button>
+              <div class="accordion-content">
+                <div class="pb-5 text-xs sm:text-sm font-light leading-relaxed text-andeva-soil space-y-2">
+                  <p>• <strong class="font-medium text-andeva-java">Usos Previstos:</strong> Revestimiento acústico y térmico en paredes y techos interiores de hoteles de montaña, oficinas contemporáneas, estudios de grabación y proyectos de rehabilitación energética residencial.</p>
+                  <p>• <strong class="font-medium text-andeva-java">Limitaciones:</strong> Uso exclusivamente interior. No apto para fachadas exteriores expuestas a intemperie ni como elemento estructural portante.</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="pt-6 flex flex-col sm:flex-row gap-3">
+          <a href="#precotizacion" class="flex-1 text-center bg-andeva-sceptre text-andeva-offwhite text-[11px] font-medium tracking-[0.18em] uppercase py-4 px-6 border border-andeva-sceptre hover:bg-andeva-java hover:border-andeva-java transition-colors">
+            Abrir Precotización Oficial
+          </a>
+          <a href="https://wa.me/51971808959?text=Hola%20ANDEVA%2C%20solicito%20la%20ficha%20t%C3%A9cnica%20y%20muestras%20de%20los%20paneles%20de%20alpaca." target="_blank" rel="noopener" class="flex-1 text-center bg-andeva-offwhite text-andeva-java text-[11px] font-medium tracking-[0.18em] uppercase py-4 px-6 border border-andeva-java hover:bg-andeva-cream transition-colors">
+            WhatsApp: +51 971 808 959
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. SIMULADOR LOGÍSTICO Y PRECOTIZACIÓN COMERCIAL EXPORTADORA
+  ====================================================================== -->
+  <section id="precotizacion" class="border-b border-andeva-java bg-andeva-cream/40">
+    <div class="max-w-[1440px] mx-auto p-6 sm:p-12">
+      
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="block text-[10px] font-medium tracking-[0.24em] uppercase text-andeva-sceptre mb-2">04 / OFERTA FORMAL DE EXPORTACIÓN</span>
+          <h2 class="font-display font-semibold text-2xl sm:text-3xl tracking-[-0.01em] uppercase text-andeva-java">
+            Simulador Logístico y Precotización Comercial
+          </h2>
+        </div>
+        <p class="max-w-md text-xs sm:text-sm font-light text-andeva-soil">
+          Configure el volumen del lote (múltiplos de caja máster de 20 paneles), el acabado arquitectónico y los datos del importador para visualizar e imprimir la precotización comercial.
+        </p>
+      </div>
+
+      <!-- Barra de Controles Interactivos que alimentan la Precotización -->
+      <div class="bg-andeva-offwhite border border-andeva-java p-6 sm:p-8 mb-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 items-end">
+        
+        <!-- Selector Cantidad -->
+        <div class="lg:col-span-3">
+          <label for="panel-qty-input" class="block text-[10px] font-semibold tracking-[0.18em] uppercase text-andeva-soil mb-2">
+            CANTIDAD (MÍN. 20 = 1 CAJA)
+          </label>
+          <div class="flex items-center border border-andeva-java">
+            <button type="button" onclick="adjustQty(-20)" class="px-4 py-2.5 bg-andeva-cream/50 hover:bg-andeva-java hover:text-andeva-offwhite font-display font-bold text-base border-r border-andeva-java transition-colors">−</button>
+            <input type="number" id="panel-qty-input" value="100" min="20" step="20" class="w-full text-center font-display font-bold text-lg py-2 bg-transparent focus:outline-none text-andeva-java" />
+            <button type="button" onclick="adjustQty(20)" class="px-4 py-2.5 bg-andeva-cream/50 hover:bg-andeva-java hover:text-andeva-offwhite font-display font-bold text-base border-l border-andeva-java transition-colors">+</button>
+          </div>
+        </div>
+
+        <!-- Selector Modelo / Acabado -->
+        <div class="lg:col-span-4">
+          <label for="quote-model-select" class="block text-[10px] font-semibold tracking-[0.18em] uppercase text-andeva-soil mb-2">
+            ACABADO ARQUITECTÓNICO
+          </label>
+          <select id="quote-model-select" onchange="updateCalculator()" class="w-full border border-andeva-java bg-andeva-offwhite px-3 py-2.5 text-xs font-medium text-andeva-java focus:outline-none">
+            <option value="01 / Linear V-Groove — Natural Ecru">01 / Linear V-Groove — Natural Ecru</option>
+            <option value="02 / Modular Grid — Potting Soil">02 / Modular Grid — Potting Soil</option>
+            <option value="03 / Fluted Rib — Sceptre Red">03 / Fluted Rib — Sceptre Red</option>
+            <option value="04 / Chevron — Alpaca Grey">04 / Chevron — Alpaca Grey</option>
+            <option value="05 / Horizontal Slat — Cerulean Blue">05 / Horizontal Slat — Cerulean Blue</option>
+            <option value="06 / Solid Architectural — Java Brown">06 / Solid Architectural — Java Brown</option>
+          </select>
+        </div>
+
+        <!-- Selector Incoterm -->
+        <div class="lg:col-span-2">
+          <label for="quote-incoterm-select" class="block text-[10px] font-semibold tracking-[0.18em] uppercase text-andeva-soil mb-2">
+            INCOTERMS® 2020
+          </label>
+          <select id="quote-incoterm-select" onchange="updateCalculator()" class="w-full border border-andeva-java bg-andeva-offwhite px-3 py-2.5 text-xs font-medium text-andeva-java focus:outline-none">
+            <option value="FOB Port of Callao, Peru">FOB Callao (Marítimo)</option>
+            <option value="FCA Callao Terminal, Peru">FCA Callao (Contenedor/LCL)</option>
+          </select>
+        </div>
+
+        <!-- Presets Rápidos -->
+        <div class="lg:col-span-3 flex gap-2">
+          <button type="button" onclick="setQty(20)" class="flex-1 text-[10px] tracking-[0.12em] uppercase py-3 border border-andeva-java hover:bg-andeva-java hover:text-andeva-offwhite transition-colors">
+            1 Caja (20)
+          </button>
+          <button type="button" onclick="setQty(100)" class="flex-1 text-[10px] tracking-[0.12em] uppercase py-3 border border-andeva-java bg-andeva-cerulean/35 hover:bg-andeva-java hover:text-andeva-offwhite font-semibold transition-colors">
+            Piloto (100)
+          </button>
+          <button type="button" onclick="setQty(300)" class="flex-1 text-[10px] tracking-[0.12em] uppercase py-3 border border-andeva-java hover:bg-andeva-java hover:text-andeva-offwhite transition-colors">
+            300 Uds.
+          </button>
+        </div>
+      </div>
+
+      <!-- =================================================================
+           DOCUMENTO FORMAL DE PRECOTIZACIÓN (ESTILO INFORME ANDEVA)
+      ================================================================== -->
+      <div id="quotation-document" class="bg-andeva-offwhite border border-andeva-java p-6 sm:p-10 lg:p-12 shadow-none">
+        
+        <!-- Encabezado del Documento Oficial -->
+        <div class="flex flex-col md:flex-row justify-between items-start gap-6 border-b-2 border-andeva-java pb-6 mb-8">
+          <div class="flex items-start gap-4">
+            <svg class="w-14 h-9 text-andeva-java shrink-0 mt-1" viewBox="0 0 120 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 50 C14 50, 20 42, 28 24 L37 9 C39 6, 42 6, 44 9 L56 34 C59 41, 62 48, 65 48 C68 48, 70 20, 73 20 C76 20, 78 54, 81 54 C84 54, 86 16, 89 16 C92 16, 94 49, 97 49 C100 49, 102 31, 105 31 C108 31, 110 43, 116 43" 
+                    stroke="currentColor" stroke-width="3.6" stroke-linecap="square" stroke-linejoin="miter"/>
+              <path d="M29 24 L34 20 L38 24 L42 19 L47 24" 
+                    stroke="currentColor" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"/>
+            </svg>
+            <div>
+              <span class="font-display font-bold text-2xl tracking-[0.16em] text-andeva-java block">ANDEVA</span>
+              <span class="text-[11px] font-semibold tracking-[0.15em] uppercase text-andeva-soil block">ANDEVA S.A.C. — THERMAL &amp; ACOUSTIC PANELS</span>
+              <span class="text-[11px] font-light text-andeva-soil block mt-1">RUC: 20789657891 · Av. Elmer Faucett 1420, Callao, Lima - Perú</span>
+              <span class="text-[11px] font-light text-andeva-soil block">exports@andevapanels.com · Tel / WhatsApp: +51 971 808 959</span>
+            </div>
+          </div>
+
+          <div class="w-full md:w-auto border border-andeva-java bg-andeva-cream/30 p-4 text-xs">
+            <div class="font-display font-bold text-sm tracking-[0.18em] uppercase text-andeva-sceptre border-b border-andeva-java pb-2 mb-2">
+              COMMERCIAL PRE-QUOTATION
+            </div>
+            <div class="space-y-1">
+              <div class="flex justify-between gap-6"><span class="text-andeva-soil">Quotation No.:</span><span class="font-semibold">ANDEVA-COT-001 / COT-2026-104</span></div>
+              <div class="flex justify-between gap-6"><span class="text-andeva-soil">Date:</span><span class="font-medium">December 15, 2026</span></div>
+              <div class="flex justify-between gap-6"><span class="text-andeva-soil">Validity:</span><span class="font-medium">30 calendar days</span></div>
+              <div class="flex justify-between gap-6"><span class="text-andeva-soil">Currency:</span><span class="font-medium">US Dollars (USD)</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bloque Exportador e Importador (Editable para el visitante B2B) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+          <div class="border border-andeva-java p-4 bg-andeva-offwhite">
+            <span class="block text-[10px] font-semibold tracking-[0.2em] uppercase text-andeva-sceptre mb-2">EXPORTER / SELLER</span>
+            <p class="text-xs font-semibold text-andeva-java">ANDEVA S.A.C.</p>
+            <p class="text-xs font-light text-andeva-soil">RUC: 20789657891 · Brand: ANDEVA</p>
+            <p class="text-xs font-light text-andeva-soil">Av. Elmer Faucett 1420, Callao, Lima - Peru</p>
+            <p class="text-xs font-light text-andeva-soil">Email: exports@andevapanels.com | Direct: +51 971 808 959</p>
+          </div>
+
+          <div class="border border-andeva-java p-4 bg-andeva-cream/20">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-andeva-sceptre">BUYER / IMPORTER (EDITABLE)</span>
+              <span class="text-[9px] uppercase tracking-wider text-andeva-soil no-print">[Personalizable]</span>
+            </div>
+            <input type="text" id="doc-buyer-name" value="BAU & AKUSTIK IMPORT GMBH / ALPEN BAU & AKUSTIK GMBH" class="w-full text-xs font-semibold text-andeva-java bg-transparent border-b border-andeva-java/30 focus:border-andeva-java outline-none pb-1 mb-1" />
+            <input type="text" id="doc-buyer-address" value="Kärntner Ring 12, 1010 Vienna, Austria (Discharge: Hamburg, Germany)" class="w-full text-xs font-light text-andeva-soil bg-transparent border-b border-andeva-java/30 focus:border-andeva-java outline-none pb-1 mb-1" />
+            <input type="text" id="doc-buyer-email" value="procurement@bauakustik-hamburg.de" class="w-full text-xs font-light text-andeva-soil bg-transparent outline-none" />
+          </div>
+        </div>
+
+        <!-- Tabla de Ítems de la Precotización -->
+        <div class="overflow-x-auto border border-andeva-java mb-8">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-andeva-java text-andeva-offwhite uppercase tracking-[0.12em] text-[10px]">
+                <th class="p-3.5 border-r border-andeva-offwhite/20">Item</th>
+                <th class="p-3.5 border-r border-andeva-offwhite/20">Product Description &amp; Technical Packaging</th>
+                <th class="p-3.5 border-r border-andeva-offwhite/20">HS Code</th>
+                <th class="p-3.5 border-r border-andeva-offwhite/20 text-center">Quantity</th>
+                <th class="p-3.5 border-r border-andeva-offwhite/20 text-right">Net / Gross Wt.</th>
+                <th class="p-3.5 border-r border-andeva-offwhite/20 text-right">Unit Price</th>
+                <th class="p-3.5 text-right">Total Value (USD)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-andeva-java">
+              <tr>
+                <td class="p-4 border-r border-andeva-java align-top font-semibold">01</td>
+                <td class="p-4 border-r border-andeva-java align-top space-y-1">
+                  <p class="font-semibold text-andeva-java">ANDEVA Thermal &amp; Acoustic Insulation Panels</p>
+                  <p id="doc-model-line" class="font-medium text-andeva-sceptre">Finish: 01 / Linear V-Groove — Natural Ecru</p>
+                  <p class="font-light text-andeva-soil">Composition: 90% Peruvian alpaca fiber, 10% bicomponent bonding fiber (Needle-Punched).</p>
+                  <p class="font-light text-andeva-soil">Dimensions: 1.20 × 0.60 × 0.05 m per panel (0.72 m²/unit) · Density: 30 kg/m³ (1.08 kg/panel).</p>
+                  <p id="doc-packaging-line" class="font-light text-andeva-soil">Packaging: 5 cardboard master boxes containing 20 panels each (1.22 × 0.62 × 1.02 m per carton).</p>
+                  <p id="doc-volume-line" class="font-medium text-andeva-java">Total Volume: 3.86 m³ · Application: Thermal &amp; acoustic interior wall &amp; ceiling insulation.</p>
+                </td>
+                <td class="p-4 border-r border-andeva-java align-top font-medium whitespace-nowrap">
+                  5602.10.00.00<br/>
+                  <span class="text-[10px] font-light text-andeva-soil">(preliminar)</span>
+                </td>
+                <td id="doc-qty-cell" class="p-4 border-r border-andeva-java align-top text-center font-medium whitespace-nowrap">
+                  100 Panels<br/>
+                  <span class="text-[10px] font-light text-andeva-soil">(5 Cartons)</span>
+                </td>
+                <td id="doc-weight-cell" class="p-4 border-r border-andeva-java align-top text-right whitespace-nowrap">
+                  <span class="font-medium">108.0 kg Net</span><br/>
+                  <span class="text-[10px] font-light text-andeva-soil">123.0 kg Gross</span>
+                </td>
+                <td class="p-4 border-r border-andeva-java align-top text-right font-medium whitespace-nowrap">
+                  USD $18.00
+                </td>
+                <td id="doc-total-cell" class="p-4 align-top text-right font-display font-bold text-sm text-andeva-java whitespace-nowrap">
+                  USD $1,800.00
+                </td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr class="bg-andeva-cream/50 border-t-2 border-andeva-java">
+                <td colspan="5" class="p-3.5 text-[11px] font-light text-andeva-soil">
+                  Country of Origin: <strong class="font-medium text-andeva-java">Republic of Peru</strong> · Covered Area: <strong id="doc-area-footer" class="font-medium text-andeva-java">72.00 m²</strong>
+                </td>
+                <td id="doc-incoterm-label" class="p-3.5 text-right font-semibold uppercase text-[11px] text-andeva-java">
+                  TOTAL FOB CALLAO:
+                </td>
+                <td id="doc-grand-total" class="p-3.5 text-right font-display font-bold text-base text-andeva-sceptre whitespace-nowrap">
+                  USD $1,800.00
+                </td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <!-- Términos y Condiciones + Firma Autorizada (Como en la Figura 2 del informe) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+          <div class="lg:col-span-8 space-y-1.5 text-[11px] font-light text-andeva-soil">
+            <p class="font-semibold uppercase tracking-[0.15em] text-andeva-java mb-2">Terms &amp; Conditions:</p>
+            <p>• <strong class="font-medium text-andeva-java">Incoterm® 2020:</strong> <span id="doc-incoterm-detail">FOB Port of Callao, Peru (LCL Consolidation Mode)</span>.</p>
+            <p>• <strong class="font-medium text-andeva-java">Port of Loading:</strong> Port of Callao (Peru) | <strong class="font-medium text-andeva-java">Port of Discharge:</strong> Port of Hamburg (Germany) / Final Destination: Vienna (Austria).</p>
+            <p>• <strong class="font-medium text-andeva-java">Freight &amp; Insurance:</strong> Freight Collect (Flete por cobrar). Main carriage, insurance and EU import customs clearance at buyer's expense.</p>
+            <p>• <strong class="font-medium text-andeva-java">Payment Terms:</strong> 50% advance payment upon Purchase Order, 50% against presentation of Bill of Lading (B/L) and shipping documents.</p>
+            <p>• <strong class="font-medium text-andeva-java">Delivery Lead Time:</strong> 20 calendar days upon Purchase Order and advance payment confirmation.</p>
+            <p>• <strong class="font-medium text-andeva-java">Documentation &amp; Origin:</strong> Commercial Invoice, Packing List, EUR.1 Certificate of Origin / Invoice Declaration (EU-Peru Trade Agreement), Industrial Scouring Constancy. Technical performance values subject to laboratory testing under Regulation (EU) 2024/3110.</p>
+          </div>
+
+          <div class="lg:col-span-4 flex flex-col items-start lg:items-end justify-end">
+            <div class="w-full sm:w-64 border-t border-andeva-java pt-3 text-center">
+              <span class="font-display italic text-lg text-andeva-java block mb-1">ANDEVA Export Dept.</span>
+              <span class="block text-[10px] font-semibold tracking-[0.18em] uppercase text-andeva-java">ANDEVA S.A.C.</span>
+              <span class="block text-[10px] font-light text-andeva-soil">Export Management · Callao, Peru</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Acciones de la Precotización (Imprimir PDF / Enviar por WhatsApp al 971808959) -->
+        <div class="no-print mt-8 pt-6 border-t border-andeva-java flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+          <span id="calc-origin-badge" class="text-[11px] font-medium text-andeva-java bg-andeva-cerulean/35 border border-andeva-java px-3.5 py-2.5 text-center">
+            ✓ Apto para Declaración en Factura (&lt; EUR 6,000) o Certificado EUR.1
+          </span>
+
+          <div class="flex flex-wrap gap-3">
+            <button type="button" onclick="window.print()" class="bg-andeva-offwhite text-andeva-java text-[11px] font-medium tracking-[0.16em] uppercase px-5 py-3.5 border border-andeva-java hover:bg-andeva-java hover:text-andeva-offwhite transition-colors">
+              Imprimir / Guardar PDF
+            </button>
+            <button type="button" onclick="sendQuotationViaWhatsApp()" class="bg-andeva-sceptre text-andeva-offwhite text-[11px] font-medium tracking-[0.16em] uppercase px-6 py-3.5 border border-andeva-sceptre hover:bg-andeva-java hover:border-andeva-java transition-colors">
+              Enviar Precotización por WhatsApp (+51 971 808 959) →
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       7. BLOQUE DE CONTACTO B2B Y SUMINISTRO INTERNACIONAL (#462E24)
+  ====================================================================== -->
+  <section id="contacto" class="bg-andeva-soil text-andeva-cream border-b border-andeva-java">
+    <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12">
+      
+      <!-- Información Corporativa Real -->
+      <div class="lg:col-span-5 p-6 sm:p-12 lg:p-14 border-b lg:border-b-0 lg:border-r border-andeva-cream/25 flex flex-col justify-between">
+        <div>
+          <span class="inline-block bg-andeva-cerulean text-andeva-java text-[10px] font-semibold tracking-[0.22em] uppercase px-3 py-1 mb-6">
+            SUMINISTRO INTERNACIONAL B2B
+          </span>
+          <h2 class="font-display font-semibold text-2xl sm:text-3xl uppercase tracking-tight text-andeva-offwhite mb-4">
+            Exportación Directa desde Perú hacia Europa
+          </h2>
+          <p class="text-xs sm:text-sm font-light leading-relaxed text-andeva-cream/85 mb-8">
+            Atendemos a importadores de materiales de construcción sostenible, estudios de arquitectura e interiorismo en <strong class="font-medium text-andeva-offwhite">Austria (mercado inicial), Alemania y Francia</strong>.
+          </p>
+
+          <div class="space-y-4 border-t border-andeva-cream/20 pt-6 text-xs sm:text-sm">
+            <div>
+              <span class="block text-[10px] tracking-[0.2em] uppercase text-andeva-cerulean">RAZÓN SOCIAL Y RUC</span>
+              <span class="font-medium text-andeva-offwhite">ANDEVA S.A.C. · RUC 20789657891</span>
+            </div>
+            <div>
+              <span class="block text-[10px] tracking-[0.2em] uppercase text-andeva-cerulean">SEDE OPERATIVA Y LOGÍSTICA</span>
+              <span class="font-light text-andeva-offwhite">Av. Elmer Faucett 1420, Callao, Lima — Perú</span>
+            </div>
+            <div>
+              <span class="block text-[10px] tracking-[0.2em] uppercase text-andeva-cerulean">CORREO DE EXPORTACIONES</span>
+              <a href="mailto:exports@andevapanels.com" class="font-medium text-andeva-offwhite underline underline-offset-4 hover:text-andeva-cerulean">
+                exports@andevapanels.com
+              </a>
+            </div>
+            <div>
+              <span class="block text-[10px] tracking-[0.2em] uppercase text-andeva-cerulean">TELÉFONO / WHATSAPP COMERCIAL DIRECTO</span>
+              <div class="flex flex-wrap items-center gap-4 mt-1">
+                <a href="tel:+51971808959" class="font-medium text-andeva-offwhite hover:text-andeva-cerulean">
+                  +51 971 808 959
+                </a>
+                <a href="https://wa.me/51971808959?text=Hola%20ANDEVA%2C%20me%20interesa%20cotizar%20los%20paneles%20de%20fibra%20de%20alpaca." target="_blank" rel="noopener" class="bg-andeva-cerulean text-andeva-java text-[10px] font-semibold tracking-[0.16em] uppercase px-3 py-1 hover:bg-andeva-offwhite transition-colors">
+                  Abrir Chat WhatsApp ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-10 pt-6 border-t border-andeva-cream/20 text-[11px] font-light text-andeva-cream/70">
+          Operaciones bajo régimen de Exportación Definitiva (SUNAT) · Puerto de embarque: Callao (PE).
+        </div>
+      </div>
+
+      <!-- Formulario Rectangular Minimalista -->
+      <div class="lg:col-span-7 p-6 sm:p-12 lg:p-14 bg-andeva-soil">
+        <h3 class="font-display font-semibold text-lg sm:text-xl uppercase tracking-wider text-andeva-offwhite mb-2">
+          Solicitar Cotización Comercial o Muestra Técnica
+        </h3>
+        <p class="text-xs font-light text-andeva-cream/80 mb-8">
+          Complete los datos de su proyecto o empresa importadora. Nuestro equipo de comercio exterior responderá con la oferta formal FOB/FCA.
+        </p>
+
+        <form id="b2b-quote-form" class="space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <label for="form-name" class="block text-[10px] tracking-[0.2em] uppercase text-andeva-cream/80 mb-1">Nombre Completo *</label>
+              <input type="text" id="form-name" required placeholder="Ej. Lukas Weber" class="b2b-input" />
+            </div>
+            <div>
+              <label for="form-company" class="block text-[10px] tracking-[0.2em] uppercase text-andeva-cream/80 mb-1">Empresa / Estudio *</label>
+              <input type="text" id="form-company" required placeholder="Ej. Alpen Bau & Akustik GmbH" class="b2b-input" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <label for="form-email" class="block text-[10px] tracking-[0.2em] uppercase text-andeva-cream/80 mb-1">Correo Corporativo *</label>
+              <input type="email" id="form-email" required placeholder="procurement@empresa.at" class="b2b-input" />
+            </div>
+            <div>
+              <label for="form-country" class="block text-[10px] tracking-[0.2em] uppercase text-andeva-cream/80 mb-1">País de Destino *</label>
+              <select id="form-country" class="b2b-input b2b-select">
+                <option value="Austria (Viena)">Austria (Viena — Mercado Inicial)</option>
+                <option value="Alemania (Hamburgo / Berlín)">Alemania</option>
+                <option value="Francia (París / Lyon)">Francia</option>
+                <option value="Suiza">Suiza</option>
+                <option value="Perú (Proyecto Local)">Perú (Proyecto Arquitectónico)</option>
+                <option value="Otro Mercado UE">Otro País Unión Europea</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <label for="form-model" class="block text-[10px] tracking-[0.2em] uppercase text-andeva-cream/80 mb-1">Modelo de Panel Seleccionado</label>
+              <select id="form-model" class="b2b-input b2b-select">
+                <option value="01 / Linear V-Groove — Natural Ecru">01 / Linear V-Groove — Natural Ecru</option>
+                <option value="02 / Modular Grid — Potting Soil">02 / Modular Grid — Potting Soil</option>
+                <option value="03 / Fluted Rib — Sceptre Red">03 / Fluted Rib — Sceptre Red</option>
+                <option value="04 / Chevron — Alpaca Grey">04 / Chevron — Alpaca Grey</option>
+                <option value="05 / Horizontal Slat — Cerulean Blue">05 / Horizontal Slat — Cerulean Blue</option>
+                <option value="06 / Solid Architectural — Java Brown">06 / Solid Architectural — Java Brown</option>
+                <option value="Surtido Lote Piloto (Varios Modelos)">Surtido Lote Piloto (Varios Modelos)</option>
+              </select>
+            </div>
+            <div>
+              <label for="form-qty" class="block text-[10px] tracking-[0.2em] uppercase text-andeva-cream/80 mb-1">Cantidad Estimada (Paneles)</label>
+              <input type="number" id="form-qty" value="100" min="1" class="b2b-input" />
+            </div>
+          </div>
+
+          <div>
+            <label for="form-message" class="block text-[10px] tracking-[0.2em] uppercase text-andeva-cream/80 mb-1">Especificaciones del Proyecto / Incoterm Preferido</label>
+            <textarea id="form-message" rows="3" placeholder="Indique puerto o ciudad de destino, preferencia FOB Callao / FCA, o solicitud de muestras de fieltro..." class="b2b-input resize-none"></textarea>
+          </div>
+
+          <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <span class="text-[11px] font-light text-andeva-cream/70">Validez estándar de cotización: 30 días calendario.</span>
+            <div class="flex flex-wrap gap-3">
+              <button type="button" onclick="sendFormViaWhatsApp()" class="bg-transparent text-andeva-offwhite text-xs font-medium tracking-[0.16em] uppercase px-6 py-4 border border-andeva-cream hover:bg-andeva-cream hover:text-andeva-java transition-colors">
+                Enviar por WhatsApp (971 808 959)
+              </button>
+              <button type="submit" class="bg-andeva-sceptre text-andeva-offwhite text-xs font-medium tracking-[0.18em] uppercase px-8 py-4 border border-andeva-offwhite/30 hover:bg-andeva-java hover:border-andeva-offwhite transition-colors">
+                Registrar Solicitud B2B
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Mensaje de Confirmación Instantánea (Sin alert()) -->
+        <div id="form-feedback" class="hidden mt-8 p-6 bg-andeva-java border border-andeva-cerulean text-andeva-offwhite">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <span class="inline-block bg-andeva-cerulean text-andeva-java text-[9px] font-semibold tracking-[0.2em] uppercase px-2 py-0.5 mb-2">
+                SOLICITUD REGISTRADA · REF. ANDEVA-COT-2026
+              </span>
+              <h4 class="font-display font-semibold text-base uppercase mb-1">Cotización B2B Generada</h4>
+              <p id="form-feedback-text" class="text-xs font-light text-andeva-cream/90 leading-relaxed"></p>
+            </div>
+            <button type="button" onclick="document.getElementById('form-feedback').classList.add('hidden')" class="text-xs uppercase tracking-widest text-andeva-cream hover:text-andeva-cerulean">
+              [Cerrar]
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       8. FOOTER EDITORIAL MINIMALISTA
+  ====================================================================== -->
+  <footer class="bg-andeva-offwhite text-andeva-java">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-12 py-12 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+      <div class="md:col-span-5">
+        <div class="flex items-center gap-3 mb-4">
+          <svg class="w-10 h-6 text-andeva-java" viewBox="0 0 120 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 50 C14 50, 20 42, 28 24 L37 9 C39 6, 42 6, 44 9 L56 34 C59 41, 62 48, 65 48 C68 48, 70 20, 73 20 C76 20, 78 54, 81 54 C84 54, 86 16, 89 16 C92 16, 94 49, 97 49 C100 49, 102 31, 105 31 C108 31, 110 43, 116 43" 
+                  stroke="currentColor" stroke-width="3.6" stroke-linecap="square" stroke-linejoin="miter"/>
+            <path d="M29 24 L34 20 L38 24 L42 19 L47 24" 
+                  stroke="currentColor" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"/>
+          </svg>
+          <span class="font-display font-bold text-xl tracking-[0.18em]">ANDEVA</span>
+        </div>
+        <p class="text-xs font-light leading-relaxed text-andeva-soil max-w-sm">
+          Transformando la fibra de alpaca peruana en paneles arquitectónicos de aislamiento térmico y absorción acústica con trazabilidad y diseño para espacios contemporáneos.
+        </p>
+      </div>
+
+      <div class="md:col-span-4 space-y-2 text-xs">
+        <span class="block text-[10px] font-semibold tracking-[0.2em] uppercase text-andeva-sceptre mb-2">NAVEGACIÓN</span>
+        <a href="#materialidad" class="block text-andeva-soil hover:text-andeva-java">Materialidad y Composición</a>
+        <a href="#catalogo" class="block text-andeva-soil hover:text-andeva-java">Catálogo de Relieves (01 – 06)</a>
+        <a href="#ficha-tecnica" class="block text-andeva-soil hover:text-andeva-java">Planos CAD y Ficha Técnica</a>
+        <a href="#precotizacion" class="block text-andeva-soil hover:text-andeva-java">Precotización Comercial</a>
+      </div>
+
+      <div class="md:col-span-3 space-y-2 text-xs">
+        <span class="block text-[10px] font-semibold tracking-[0.2em] uppercase text-andeva-sceptre mb-2">IDENTIFICACIÓN Y CONTACTO</span>
+        <p class="text-andeva-soil">ANDEVA S.A.C. · RUC 20789657891</p>
+        <p class="text-andeva-soil">Callao, Lima — República del Perú</p>
+        <p class="text-andeva-soil">Tel / WhatsApp: <a href="https://wa.me/51971808959" target="_blank" rel="noopener" class="underline hover:text-andeva-sceptre">+51 971 808 959</a></p>
+        <p class="text-andeva-soil">Destino Inicial: Austria · Alemania · Francia</p>
+      </div>
+    </div>
+
+    <div class="border-t border-andeva-java/20 px-6 sm:px-12 py-4 max-w-[1440px] mx-auto flex flex-col sm:flex-row justify-between gap-2 text-[10px] tracking-[0.15em] uppercase text-andeva-soil">
+      <span>© 2026 ANDEVA S.A.C. TODOS LOS DERECHOS RESERVADOS.</span>
+      <span>PERUVIAN ALPACA THERMAL &amp; ACOUSTIC PANELS</span>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       ACCESO DIRECTO FIJO WHATSAPP / TELÉFONO (0PX RADIUS, ARQUITECTÓNICO)
+  ====================================================================== -->
+  <a href="https://wa.me/51971808959?text=Hola%20ANDEVA%2C%20quisiera%20consultar%20sobre%20la%20precotizaci%C3%B3n%20de%20paneles%20de%20alpaca." target="_blank" rel="noopener" aria-label="Contactar a ANDEVA por WhatsApp +51 971 808 959" class="no-print fixed bottom-5 right-5 z-40 bg-andeva-java text-andeva-offwhite border border-andeva-offwhite/30 px-4 py-3 flex items-center gap-3 hover:bg-andeva-sceptre transition-colors shadow-none">
+    <span class="w-2 h-2 bg-andeva-cerulean inline-block"></span>
+    <span class="text-[10px] font-medium tracking-[0.18em] uppercase">Contacto Directo · +51 971 808 959</span>
+  </a>
+
+  <!-- =====================================================================
+       MODAL DE ESPECIFICACIÓN DE MODELO (RECTANGULAR 0PX RADIUS)
+  ====================================================================== -->
+  <div id="product-modal" class="fixed inset-0 z-50 hidden bg-andeva-java/80 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="bg-andeva-offwhite border border-andeva-java max-w-3xl w-full overflow-hidden">
+      <div class="px-6 py-4 bg-andeva-java text-andeva-offwhite flex items-center justify-between">
+        <span id="modal-code" class="text-[10px] tracking-[0.22em] uppercase text-andeva-cerulean font-semibold">MODELO 01</span>
+        <button type="button" onclick="closeModal()" class="text-xs tracking-[0.2em] uppercase hover:text-andeva-cerulean">
+          [CERRAR ×]
+        </button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-12">
+        <div id="modal-svg-container" class="md:col-span-6 p-6 bg-andeva-cream/30 border-b md:border-b-0 md:border-r border-andeva-java flex items-center justify-center">
+          <!-- Render SVG del panel seleccionado -->
+        </div>
+        <div class="md:col-span-6 p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <h3 id="modal-title" class="font-display font-bold text-xl uppercase text-andeva-java mb-1">LINEAR V-GROOVE</h3>
+            <p id="modal-finish" class="text-xs font-medium tracking-[0.15em] uppercase text-andeva-sceptre mb-4">Natural Ecru (#E6DEC8)</p>
+            <p id="modal-desc" class="text-xs sm:text-sm font-light leading-relaxed text-andeva-soil mb-6"></p>
+            
+            <div class="border-t border-b border-andeva-java/20 py-3 space-y-2 text-xs mb-6">
+              <div class="flex justify-between"><span class="text-andeva-soil">Dimensiones:</span><span class="font-medium">1.20 × 0.60 × 0.05 m</span></div>
+              <div class="flex justify-between"><span class="text-andeva-soil">Peso unitario:</span><span class="font-medium">1.08 kg (30 kg/m³)</span></div>
+              <div class="flex justify-between"><span class="text-andeva-soil">Composición:</span><span class="font-medium">90% Alpaca / 10% Bicomponente</span></div>
+              <div class="flex justify-between"><span class="text-andeva-soil">Precio FOB Callao:</span><span class="font-semibold text-andeva-sceptre">USD 18.00 / unidad</span></div>
+            </div>
+          </div>
+
+          <button type="button" id="modal-quote-btn" class="w-full bg-andeva-sceptre text-andeva-offwhite text-xs font-medium tracking-[0.18em] uppercase py-3.5 hover:bg-andeva-java transition-colors">
+            Seleccionar Modelo para Cotización
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT: CARGA DE IMÁGENES GITHUB, FILTROS, CAD Y PRECOTIZACIÓN
+  ====================================================================== -->
+  <script>
+    // Respaldo automático de extensión (.jpg / .jpeg / espacio simple) para archivos en GitHub
+    function handleImageFallback(img) {
+      const base = img.getAttribute('data-base');
+      const attempt = parseInt(img.getAttribute('data-attempt') || '0', 10);
+
+      if (attempt === 0 && base) {
+        img.setAttribute('data-attempt', '1');
+        img.src = `${base}.jpeg`;
+        return;
+      }
+      if (attempt === 1 && base && base.includes('  ')) {
+        img.setAttribute('data-attempt', '2');
+        img.src = `${base.replace('  ', ' ')}.jpg`;
+        return;
+      }
+      if (attempt === 2 && base && base.includes('  ')) {
+        img.setAttribute('data-attempt', '3');
+        img.src = `${base.replace('  ', ' ')}.jpeg`;
+        return;
+      }
+
+      // Fallback arquitectónico limpio si el archivo local aún no se ha subido al repositorio
+      img.onerror = null;
+      img.src = `https://placehold.co/800x600/F3E5C2/1D120E?text=${encodeURIComponent(base || 'ANDEVA PANEL')}`;
+    }
+
+    // Base de datos de los 6 modelos arquitectónicos de ANDEVA vinculados a tus archivos JPEG
+    const panelModels = [
+      {
+        id: '01',
+        code: '01 / LINEAR V-GROOVE',
+        name: 'Linear V-Groove',
+        finish: 'Natural Ecru',
+        hex: '#E6DEC8',
+        imageBase: '01  Linear V-Groove — Natural Ecru',
+        category: 'natural',
+        description: 'Ranuras verticales lineales mecanizadas en V sobre fieltro de fibra de alpaca cruda sin teñir. Aporta ritmo vertical continuo y absorción acústica equilibrada en muros de doble altura.'
+      },
+      {
+        id: '02',
+        code: '02 / MODULAR GRID',
+        name: 'Modular Grid',
+        finish: 'Potting Soil',
+        hex: '#462E24',
+        imageBase: '02  Modular Grid — Potting Soil',
+        category: 'tierra',
+        description: 'Cuadrícula geométrica modular con biselado profundo en V en tono marrón tierra andino. Ideal para composiciones arquitectónicas de alto contraste en lobbies y salas ejecutivas.'
+      },
+      {
+        id: '03',
+        code: '03 / FLUTED RIB',
+        name: 'Fluted Rib',
+        finish: 'Sceptre Red',
+        hex: '#490B0C',
+        imageBase: '03  Fluted Rib — Sceptre Red',
+        category: 'acento',
+        description: 'Acanalado vertical fino de alta frecuencia que maximiza el área superficial expuesta para difusión y absorción sonora en estudios, auditorios y espacios editoriales.'
+      },
+      {
+        id: '04',
+        code: '04 / CHEVRON',
+        name: 'Chevron',
+        finish: 'Alpaca Grey',
+        hex: '#B8B0A4',
+        imageBase: '04  Chevron — Alpaca Grey',
+        category: 'natural',
+        description: 'Patrón geométrico en espiga (chevron) fresado en V sobre mezcla natural de fibras de alpaca gris claro. Diseñado para revestimientos modulares continuos en pared y techo.'
+      },
+      {
+        id: '05',
+        code: '05 / HORIZONTAL SLAT',
+        name: 'Horizontal Slat',
+        finish: 'Cerulean Blue',
+        hex: '#A4BCD4',
+        imageBase: '05  Horizontal Slat — Cerulean Blue',
+        category: 'acento',
+        description: 'Listones horizontales con corte en V en tonalidad azul pizarra andino. Amplía visualmente la perspectiva horizontal de corredores, oficinas y salas de reunión.'
+      },
+      {
+        id: '06',
+        code: '06 / SOLID ARCHITECTURAL',
+        name: 'Solid Architectural',
+        finish: 'Java Brown',
+        hex: '#1D120E',
+        imageBase: '06  Solid Architectural — Java Brown',
+        category: 'tierra',
+        description: 'Panel monolítico liso con bordes perimetrales biselados a 45° en café espresso oscuro. Solución sobria para superficies continuas de aislamiento térmico y control acústico.'
+      }
+    ];
+
+    // Genera el contenedor de fotografía de estudio para cada panel
+    function buildPanelMedia(model, isModal = false) {
+      return `
+        <div class="aspect-[4/3] w-full border border-andeva-java overflow-hidden bg-andeva-offwhite relative">
+          <img 
+            src="${model.imageBase}.jpg" 
+            data-base="${model.imageBase}"
+            alt="${model.code} — ${model.finish} | ANDEVA Thermal & Acoustic Panel" 
+            class="w-full h-full object-cover object-center ${isModal ? '' : 'editorial-zoom'}"
+            onerror="handleImageFallback(this)"
+          />
+        </div>
+      `;
+    }
+
+    // Renderizar tarjetas del catálogo a ancho completo (3 columnas en desktop)
+    function renderCatalog(filter = 'all') {
+      const grid = document.getElementById('catalog-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      const filtered = filter === 'all' 
+        ? panelModels 
+        : panelModels.filter(m => m.category === filter);
+
+      filtered.forEach((model) => {
+        const card = document.createElement('article');
+        card.className = 'bg-andeva-offwhite border-b border-r border-andeva-java flex flex-col justify-between group';
+        card.innerHTML = `
+          <div>
+            <!-- Encabezado tarjeta -->
+            <div class="px-6 py-4 border-b border-andeva-java/20 flex items-center justify-between gap-2">
+              <span class="font-display font-semibold text-xs tracking-[0.14em] uppercase text-andeva-java">${model.code}</span>
+              <span class="inline-flex items-center gap-2 text-[10px] tracking-[0.12em] uppercase text-andeva-soil shrink-0">
+                <span class="w-3 h-3 inline-block border border-andeva-java" style="background-color: ${model.hex}"></span>
+                ${model.finish}
+              </span>
+            </div>
+
+            <!-- Fotografía de Estudio del Panel -->
+            <div class="p-5 bg-andeva-offwhite cursor-pointer" onclick="openModal('${model.id}')">
+              ${buildPanelMedia(model, false)}
+            </div>
+
+            <!-- Descripción -->
+            <div class="px-6 pb-6">
+              <h3 class="font-display font-semibold text-base uppercase text-andeva-java mb-2">${model.name}</h3>
+              <p class="text-xs font-light leading-relaxed text-andeva-soil mb-4">
+                ${model.description}
+              </p>
+              <div class="flex items-center justify-between text-[11px] text-andeva-soil border-t border-andeva-java/15 pt-3">
+                <span>1.20 × 0.60 × 0.05 m</span>
+                <span class="font-medium text-andeva-java">USD 18.00 FOB</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Acciones Rectangulares -->
+          <div class="grid grid-cols-2 border-t border-andeva-java">
+            <button type="button" onclick="openModal('${model.id}')" class="py-3.5 px-4 text-[10px] font-medium tracking-[0.18em] uppercase text-andeva-java hover:bg-andeva-cream/60 border-r border-andeva-java transition-colors">
+              Detalle Técnico
+            </button>
+            <button type="button" onclick="selectModelForQuote('${model.code} — ${model.finish}')" class="py-3.5 px-4 text-[10px] font-medium tracking-[0.18em] uppercase bg-andeva-java text-andeva-offwhite hover:bg-andeva-sceptre transition-colors">
+              Cotizar Modelo
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // Filtros de catálogo
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('bg-andeva-java', 'text-andeva-offwhite');
+          b.classList.add('bg-andeva-offwhite', 'text-andeva-java');
+        });
+        btn.classList.remove('bg-andeva-offwhite', 'text-andeva-java');
+        btn.classList.add('bg-andeva-java', 'text-andeva-offwhite');
+        renderCatalog(btn.dataset.filter);
+      });
+    });
+
+    // Modal de detalle de producto
+    function openModal(id) {
+      const model = panelModels.find(m => m.id === id);
+      if (!model) return;
+
+      document.getElementById('modal-code').textContent = model.code;
+      document.getElementById('modal-title').textContent = model.name;
+      document.getElementById('modal-finish').textContent = `${model.finish} (${model.hex})`;
+      document.getElementById('modal-desc').textContent = model.description;
+      document.getElementById('modal-svg-container').innerHTML = buildPanelMedia(model, true);
+      
+      document.getElementById('modal-quote-btn').onclick = () => {
+        closeModal();
+        selectModelForQuote(`${model.code} — ${model.finish}`);
+      };
+
+      document.getElementById('product-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('product-modal').classList.add('hidden');
+    }
+
+    // Transferir modelo seleccionado al formulario B2B y a la Precotización
+    function selectModelForQuote(modelLabel) {
+      const select = document.getElementById('form-model');
+      const quoteSelect = document.getElementById('quote-model-select');
+      const finishKey = modelLabel.split('—')[1].trim();
+
+      if (select) {
+        for (let i = 0; i < select.options.length; i++) {
+          if (select.options[i].value.includes(finishKey)) {
+            select.selectedIndex = i;
+            break;
+          }
+        }
+      }
+      if (quoteSelect) {
+        for (let i = 0; i < quoteSelect.options.length; i++) {
+          if (quoteSelect.options[i].value.includes(finishKey)) {
+            quoteSelect.selectedIndex = i;
+            break;
+          }
+        }
+      }
+      updateCalculator();
+      document.getElementById('precotizacion').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Selector de Planos CAD
+    function switchCadView(viewName) {
+      document.querySelectorAll('.cad-view').forEach(v => v.classList.add('hidden'));
+      const targetView = document.getElementById(`cad-view-${viewName}`);
+      if (targetView) targetView.classList.remove('hidden');
+
+      document.querySelectorAll('.cad-tab').forEach(t => {
+        t.classList.remove('bg-andeva-java', 'text-andeva-offwhite');
+        t.classList.add('text-andeva-java');
+      });
+      const activeBtn = document.getElementById(`cad-btn-${viewName}`);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-andeva-java', 'text-andeva-offwhite');
+        activeBtn.classList.remove('text-andeva-java');
+      }
+    }
+
+    // Acordeones Técnicos
+    document.querySelectorAll('.accordion-trigger').forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.parentElement;
+        item.classList.toggle('active');
+      });
+    });
+
+    // Calculadora de Lote B2B y Actualización en Tiempo Real de la Precotización
+    const qtyInput = document.getElementById('panel-qty-input');
+
+    function updateCalculator() {
+      let qty = parseInt(qtyInput.value, 10);
+      if (isNaN(qty) || qty < 20) qty = 20;
+
+      const boxes = Math.ceil(qty / 20);
+      const area = (qty * 0.72).toFixed(2);
+      const volume = (boxes * 0.772).toFixed(2);
+      const netWeight = (qty * 1.08).toFixed(1);
+      const grossWeight = (parseFloat(netWeight) + boxes * 3.0).toFixed(1);
+      const fobTotal = qty * 18;
+      const formattedTotal = `USD $${fobTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+      const selectedModel = document.getElementById('quote-model-select')?.value || '01 / Linear V-Groove — Natural Ecru';
+      const selectedIncoterm = document.getElementById('quote-incoterm-select')?.value || 'FOB Port of Callao, Peru';
+      const shortIncoterm = selectedIncoterm.startsWith('FCA') ? 'TOTAL FCA CALLAO:' : 'TOTAL FOB CALLAO:';
+
+      // Actualizar tabla de la Precotización Comercial
+      document.getElementById('doc-model-line').textContent = `Finish: ${selectedModel}`;
+      document.getElementById('doc-packaging-line').textContent = `Packaging: ${boxes} cardboard master ${boxes === 1 ? 'box' : 'boxes'} containing 20 panels each (1.22 × 0.62 × 1.02 m per carton).`;
+      document.getElementById('doc-volume-line').textContent = `Total Volume: ${volume} m³ · Application: Thermal & acoustic interior wall & ceiling insulation.`;
+      document.getElementById('doc-qty-cell').innerHTML = `${qty} Panels<br/><span class="text-[10px] font-light text-andeva-soil">(${boxes} ${boxes === 1 ? 'Carton' : 'Cartons'})</span>`;
+      document.getElementById('doc-weight-cell').innerHTML = `<span class="font-medium">${netWeight} kg Net</span><br/><span class="text-[10px] font-light text-andeva-soil">${grossWeight} kg Gross</span>`;
+      document.getElementById('doc-total-cell').textContent = formattedTotal;
+      document.getElementById('doc-grand-total').textContent = formattedTotal;
+      document.getElementById('doc-area-footer').textContent = `${area} m²`;
+      document.getElementById('doc-incoterm-label').textContent = shortIncoterm;
+      document.getElementById('doc-incoterm-detail').textContent = `${selectedIncoterm} (LCL Consolidation Mode)`;
+
+      // Sincronizar también con el formulario inferior
+      const formQty = document.getElementById('form-qty');
+      if (formQty) formQty.value = qty;
+
+      const badge = document.getElementById('calc-origin-badge');
+      if (badge) {
+        if (fobTotal <= 6500) {
+          badge.textContent = '✓ Apto para Declaración en Factura (< EUR 6,000) o Certificado EUR.1';
+        } else {
+          badge.textContent = '✓ Requiere Certificado de Circulación EUR.1 (Original VUCE)';
+        }
+      }
+    }
+
+    function adjustQty(delta) {
+      const current = parseInt(qtyInput.value, 10) || 20;
+      const next = Math.max(20, current + delta);
+      qtyInput.value = next;
+      updateCalculator();
+    }
+
+    function setQty(val) {
+      qtyInput.value = val;
+      updateCalculator();
+    }
+
+    if (qtyInput) {
+      qtyInput.addEventListener('input', updateCalculator);
+    }
+
+    // Enviar la Precotización Comercial directamente por WhatsApp al +51 971 808 959
+    function sendQuotationViaWhatsApp() {
+      const qty = parseInt(qtyInput.value, 10) || 100;
+      const boxes = Math.ceil(qty / 20);
+      const fobTotal = (qty * 18).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const volume = (boxes * 0.772).toFixed(2);
+      const model = document.getElementById('quote-model-select').value;
+      const incoterm = document.getElementById('quote-incoterm-select').value;
+      const buyer = document.getElementById('doc-buyer-name').value;
+
+      const text = `Hola ANDEVA, quisiera confirmar esta *Precotización Comercial (ANDEVA-COT-001)*:\n\n` +
+                   `• *Importador:* ${buyer}\n` +
+                   `• *Modelo:* ${model}\n` +
+                   `• *Cantidad:* ${qty} paneles (${boxes} cajas máster / ${volume} m³)\n` +
+                   `• *Incoterm:* ${incoterm}\n` +
+                   `• *Total Referencial:* USD $${fobTotal}`;
+
+      window.open(`https://wa.me/51971808959?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    }
+
+    // Enviar datos del formulario B2B directamente por WhatsApp al +51 971 808 959
+    function sendFormViaWhatsApp() {
+      const name = document.getElementById('form-name').value || 'Cliente B2B';
+      const company = document.getElementById('form-company').value || 'Empresa';
+      const country = document.getElementById('form-country').value;
+      const model = document.getElementById('form-model').value;
+      const qty = parseInt(document.getElementById('form-qty').value, 10) || 100;
+      const msg = document.getElementById('form-message').value;
+
+      const text = `Hola ANDEVA, soy *${name}* de *${company}* (${country}).\n` +
+                   `Solicito información/cotización por *${qty} unidades* del modelo *${model}*.\n` +
+                   (msg ? `Notas: ${msg}` : '');
+
+      window.open(`https://wa.me/51971808959?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    }
+
+    // Manejo de formulario B2B sin alert()
+    document.getElementById('b2b-quote-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('form-name').value;
+      const company = document.getElementById('form-company').value;
+      const country = document.getElementById('form-country').value;
+      const model = document.getElementById('form-model').value;
+      const qty = parseInt(document.getElementById('form-qty').value, 10) || 100;
+      const totalFob = (qty * 18).toLocaleString('en-US');
+
+      const feedback = document.getElementById('form-feedback');
+      const feedbackText = document.getElementById('form-feedback-text');
+
+      feedbackText.innerHTML = `Estimado/a <strong>${name}</strong> (${company}), hemos generado su requerimiento preliminar por <strong>${qty} unidades</strong> del modelo <strong>${model}</strong> con destino a <strong>${country}</strong> (Valor referencial FOB Callao: <strong>USD ${totalFob}.00</strong>). Nuestro departamento de exportaciones le escribirá a la brevedad desde <em>exports@andevapanels.com</em> o vía WhatsApp al <em>+51 971 808 959</em>.`;
+      feedback.classList.remove('hidden');
+    });
+
+    // Menú móvil
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    // Inicialización al cargar
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCatalog('all');
+      updateCalculator();
+    });
+  </script>
+</body>
+</html>
